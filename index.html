@@ -1,703 +1,238 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>root@susoskymosquera:~/portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { mono: ['"Fira Code"', 'monospace'] },
-                    colors: {
-                        bg: '#050505',
-                        termGreen: '#22c55e',
-                        termPurple: '#d8b4fe',
-                        termDim: '#4b5563',
-                        termRed: '#ef4444',
-                        termBlue: '#3b82f6'
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body { background-color: #050505; }
-        .cursor-blink { animation: blink 1s step-end infinite; }
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-        body.booting { overflow: hidden; }
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #050505; }
-        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
-        
-        /* Language Toggle System */
-        .lang-es { display: none; }
-        body.spanish-mode .lang-en { display: none; }
-        body.spanish-mode .lang-es { display: contents; }
-        
-        /* Block level overrides */
-        body.spanish-mode div.lang-es, 
-        body.spanish-mode ul.lang-es,
-        body.spanish-mode p.lang-es,
-        body.spanish-mode pre.lang-es { display: block; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Felipe Mosquera · Software Engineer</title>
+  <meta name="description" content="Full-Stack Software Engineer (Python/Django, React/TypeScript, .NET). I turn slow, manual processes into fast, automated and secure software, using multi-agent AI engineering.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://susoskymosquera.github.io/">
+  <meta property="og:title" content="Felipe Mosquera · Software Engineer">
+  <meta property="og:description" content="I turn slow, manual processes into fast, automated and secure software. Python/Django, React/TypeScript, .NET, multi-agent AI engineering.">
+  <meta property="og:image" content="https://susoskymosquera.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    // Runs before render so the page never flashes the wrong language.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var lang = saved || ((navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
+      document.documentElement.lang = lang;
+    })();
+  </script>
 </head>
-<body class="text-termGreen font-mono antialiased min-h-screen p-4 md:p-12 selection:bg-termPurple selection:text-black booting">
+<body>
+  <div class="wrap">
 
-    <div id="boot-screen" class="fixed inset-0 bg-black z-50 p-6 overflow-hidden flex flex-col justify-end">
-        <div id="boot-logs" class="text-gray-400 text-sm md:text-base font-mono space-y-1"></div>
+    <div class="topbar">
+      <nav>
+        <a href="#impact"><span class="en">impact</span><span class="es">impacto</span></a>
+        <a href="#work"><span class="en">work</span><span class="es">casos</span></a>
+        <a href="#process"><span class="en">process</span><span class="es">método</span></a>
+        <a href="#projects"><span class="en">projects</span><span class="es">proyectos</span></a>
+        <a href="#experience"><span class="en">experience</span><span class="es">experiencia</span></a>
+      </nav>
+      <button id="lang-btn" type="button" aria-label="Switch language / Cambiar idioma">EN / ES</button>
     </div>
 
-    <div id="main-ui" class="opacity-0 transition-opacity duration-1000 max-w-6xl mx-auto border border-gray-800 bg-black shadow-2xl rounded-sm p-2 md:p-6">
-        
-        <div class="flex items-center justify-between pb-4 border-b border-gray-800 mb-6">
-            <div class="flex gap-2">
-                <div class="w-3 h-3 rounded-full bg-termRed opacity-50"></div>
-                <div class="w-3 h-3 rounded-full bg-yellow-500 opacity-50"></div>
-                <div class="w-3 h-3 rounded-full bg-green-500 opacity-50"></div>
-            </div>
-            <div class="flex items-center gap-4">
-                <div class="text-termDim text-xs hidden md:block">user: susoskymosquera — -zsh — 80x24</div>
-                <button id="lang-btn" class="text-xs border border-gray-700 px-2 py-0.5 text-gray-400 hover:text-white hover:border-termGreen transition-colors uppercase">
-                    [ <span class="text-termGreen font-bold">EN</span> / ES ]
-                </button>
-            </div>
-        </div>
+    <header class="hero">
+      <p class="prompt">felipe@villavicencio:~$ whoami</p>
+      <h1>Felipe Mosquera</h1>
+      <p class="headline">Software Engineer · <span class="en">I solve problems and automate processes</span><span class="es">Resuelvo problemas y automatizo procesos</span></p>
+      <p class="pitch">
+        <span class="en">I turn slow, manual and fragile processes into fast, automated and secure software, end to end: database, backend, frontend, workflows, infrastructure and tests. I use multi-agent AI engineering to deliver more, without lowering the bar on testing, review or security.</span>
+        <span class="es">Convierto procesos lentos, manuales y frágiles en software rápido, automatizado y seguro, de punta a punta: base de datos, backend, frontend, flujos, infraestructura y pruebas. Uso ingeniería multiagente con IA para entregar más, sin bajar el estándar de pruebas, revisión ni seguridad.</span>
+      </p>
+      <div class="actions">
+        <a class="btn primary en" href="cv/felipe-mosquera-resume-2026.pdf" download>Download CV (PDF)</a>
+        <a class="btn primary es" href="cv/felipe-mosquera-hoja-de-vida-2026.pdf" download>Descargar hoja de vida (PDF)</a>
+        <a class="btn" href="mailto:felipemsquera68@gmail.com">felipemsquera68@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/susosky/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/SusoskyMosquera" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
 
-        <header class="mb-12">
-            <div class="flex flex-col md:flex-row gap-4 mb-4 items-start md:items-center">
-                <span class="text-termPurple font-bold whitespace-nowrap">root@susoskymosquera:~$</span>
-                <span id="typewriter-command" class="text-white"></span><span class="cursor-blink bg-white w-2 h-5 inline-block align-middle ml-1"></span>
-            </div>
-            
-            <div class="overflow-x-auto pb-2 mb-4 opacity-80 text-xs md:text-sm text-termGreen leading-none hidden md:block">
-<pre>
-███████╗███████╗██╗     ██╗██████╗ ███████╗    ███╗   ███╗
-██╔════╝██╔════╝██║     ██║██╔══██╗██╔════╝    ████╗ ████║
-█████╗  █████╗  ██║     ██║██████╔╝█████╗      ██╔████╔██║
-██╔══╝  ██╔══╝  ██║     ██║██╔═══╝ ██╔══╝      ██║╚██╔╝██║
-██║     ███████╗███████╗██║██║     ███████╗    ██║ ╚═╝ ██║
-╚═╝     ╚══════╝╚══════╝╚═╝╚═╝     ╚══════╝    ╚═╝     ╚═╝
-</pre>
-            </div>
-            
-            <div class="border-l-2 border-termPurple pl-4 ml-2 my-4">
-                <h1 class="text-3xl md:text-5xl font-bold text-white mb-2">FELIPE MOSQUERA</h1>
-                <h2 class="text-xl md:text-2xl text-termDim">
-                    <span class="lang-en">Software Engineer | I solve problems and automate processes</span>
-                    <span class="lang-es">Software Engineer | Resuelvo problemas y automatizo procesos</span>
-                </h2>
-            </div>
-        </header>
+    <section id="impact">
+      <h2><span class="en">impact</span><span class="es">impacto</span></h2>
+      <p class="lead"><span class="en">Results, not tools.</span><span class="es">Resultados, no herramientas.</span></p>
+      <div class="stats">
+        <div class="stat"><b>~5x</b><span class="en">personal delivery throughput after adopting multi-agent workflows</span><span class="es">capacidad de entrega personal tras adoptar flujos multiagente</span></div>
+        <div class="stat"><b>15+</b><span class="en">environmental permit procedures modeled and available to citizens online</span><span class="es">trámites ambientales modelados y disponibles en línea para la ciudadanía</span></div>
+        <div class="stat"><b>~480</b><span class="en">concurrent users on a backend I built and run in production</span><span class="es">usuarios concurrentes en un backend que construí y opero en producción</span></div>
+        <div class="stat"><b>48h</b><span class="en">from idea to a working prototype that took 2nd place at a hackathon</span><span class="es">de la idea a un prototipo funcional que ganó el 2.º puesto en una hackatón</span></div>
+      </div>
+    </section>
 
-        <nav class="mb-12 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 text-sm">
-            <a href="#about" class="hover:bg-termPurple hover:text-black px-2 py-1 border border-gray-800 text-center transition-colors">[ ./about ]</a>
-            <a href="#agents" class="hover:bg-termPurple hover:text-black px-2 py-1 border border-termPurple/60 text-termPurple text-center transition-colors">[ ./agents ]</a>
-            <a href="#experience" class="hover:bg-termPurple hover:text-black px-2 py-1 border border-gray-800 text-center transition-colors">[ ./exp.log ]</a>
-            <a href="#projects" class="hover:bg-termPurple hover:text-black px-2 py-1 border border-gray-800 text-center transition-colors">[ ./proj.py ]</a>
-            <a href="#certs" class="hover:bg-termPurple hover:text-black px-2 py-1 border border-gray-800 text-center transition-colors">[ ./certs.pem ]</a>
-            <a href="#skills" class="hover:bg-termPurple hover:text-black px-2 py-1 border border-gray-800 text-center transition-colors">[ ./stack.yml ]</a>
-            <a href="#contact" class="hover:bg-termPurple hover:text-black px-2 py-1 border border-gray-800 text-center transition-colors">[ ./contact ]</a>
-        </nav>
+    <section id="work">
+      <h2><span class="en">selected work</span><span class="es">casos</span></h2>
+      <p class="lead"><span class="en">Public-sector platform serving staff and citizens. Described in general terms to protect the institution's data.</span><span class="es">Plataforma del sector público para funcionarios y ciudadanos. Descrito en términos generales para proteger los datos de la entidad.</span></p>
+      <div class="grid">
+        <article class="card case">
+          <h3><span class="en">Manual document sorting</span><span class="es">Clasificación manual de documentos</span></h3>
+          <dl>
+            <dt><span class="en">Problem</span><span class="es">Problema</span></dt>
+            <dd><span class="en">Scanned documents had to be split and classified by hand.</span><span class="es">Los documentos escaneados se separaban y clasificaban a mano.</span></dd>
+            <dt><span class="en">What I built</span><span class="es">Qué construí</span></dt>
+            <dd><span class="en">A multimodal AI pipeline that splits and classifies the documents automatically.</span><span class="es">Un pipeline de IA multimodal que separa y clasifica los documentos automáticamente.</span></dd>
+            <dt><span class="en">Result</span><span class="es">Resultado</span></dt>
+            <dd><span class="en">The manual classification step is gone.</span><span class="es">Desapareció el paso de clasificación manual.</span></dd>
+          </dl>
+        </article>
+        <article class="card case">
+          <h3><span class="en">Permit procedures online</span><span class="es">Trámites en línea</span></h3>
+          <dl>
+            <dt><span class="en">Problem</span><span class="es">Problema</span></dt>
+            <dd><span class="en">Each environmental permit has its own legal steps, deadlines and decision rules, and all of them had to run consistently online.</span><span class="es">Cada permiso ambiental tiene sus propios pasos legales, plazos y reglas de decisión, y todos debían funcionar de forma consistente en línea.</span></dd>
+            <dt><span class="en">What I built</span><span class="es">Qué construí</span></dt>
+            <dd><span class="en">BPMN/DMN workflows on Camunda, integrated with the online permits platform.</span><span class="es">Flujos BPMN/DMN en Camunda, integrados con la plataforma de trámites en línea.</span></dd>
+            <dt><span class="en">Result</span><span class="es">Resultado</span></dt>
+            <dd><span class="en">15+ procedures available online, end to end.</span><span class="es">Más de 15 trámites disponibles en línea, de punta a punta.</span></dd>
+          </dl>
+        </article>
+        <article class="card case">
+          <h3><span class="en">Slow screens and fragile releases</span><span class="es">Pantallas lentas y entregas frágiles</span></h3>
+          <dl>
+            <dt><span class="en">Problem</span><span class="es">Problema</span></dt>
+            <dd><span class="en">High-traffic screens were slow, and every release depended on manual regression testing.</span><span class="es">Las pantallas de alto tráfico eran lentas y cada entrega dependía de pruebas de regresión manuales.</span></dd>
+            <dt><span class="en">What I built</span><span class="es">Qué construí</span></dt>
+            <dd><span class="en">Query and index optimization, Playwright e2e plus pytest/Vitest suites, CI/CD with secrets management.</span><span class="es">Optimización de consultas e índices, suites e2e con Playwright y pytest/Vitest, CI/CD con gestión de secretos.</span></dd>
+            <dt><span class="en">Result</span><span class="es">Resultado</span></dt>
+            <dd><span class="en">Faster responses and releases that no longer need a manual test pass.</span><span class="es">Respuestas más rápidas y entregas que ya no necesitan una pasada manual de pruebas.</span></dd>
+          </dl>
+        </article>
+        <article class="card case">
+          <h3><span class="en">Recurring operational chores</span><span class="es">Tareas operativas recurrentes</span></h3>
+          <dl>
+            <dt><span class="en">Problem</span><span class="es">Problema</span></dt>
+            <dd><span class="en">Deadline tracking, delivery monitoring, backups and user docs ate staff and developer hours.</span><span class="es">El control de plazos, el monitoreo de envíos, los respaldos y la documentación consumían horas del equipo.</span></dd>
+            <dt><span class="en">What I built</span><span class="es">Qué construí</span></dt>
+            <dd><span class="en">Scheduled jobs and automations for each of them.</span><span class="es">Tareas programadas y automatizaciones para cada una.</span></dd>
+            <dt><span class="en">Result</span><span class="es">Resultado</span></dt>
+            <dd><span class="en">Hours returned to work that needs a person.</span><span class="es">Horas devueltas al trabajo que sí necesita a una persona.</span></dd>
+          </dl>
+        </article>
+      </div>
+    </section>
 
-        <section id="about" class="mb-16">
-            <div class="text-termPurple mb-2 font-bold">root@susoskymosquera:~/about$ <span class="text-white">cat profile.json</span></div>
-            <div class="bg-[#0f0f0f] p-4 md:p-6 border-l-4 border-gray-700 text-gray-300 text-sm md:text-base overflow-x-auto">
-<pre class="lang-en whitespace-pre-wrap">{
-  "role": "Full-Stack Software Engineer",
-  "education": "B.Sc. Systems Engineering, Universidad de los Llanos (2026)",
-  "focus": ["Automation", "Security", "Reliability", "Agentic Engineering"],
-  "stack": "Python/Django, React/TypeScript, .NET, Camunda",
-  "bio": "I turn slow, manual and fragile processes into fast, automated and secure software. I deliver end to end across databases, backend, frontend, business-process workflows, infrastructure and automated testing, and I apply agentic and multi-agent engineering to multiply delivery throughput without lowering the bar for testing, code review or security."
-}</pre>
-<pre class="lang-es whitespace-pre-wrap">{
-  "rol": "Software Engineer Full-Stack",
-  "educacion": "Ingeniero de Sistemas, Universidad de los Llanos (2026)",
-  "enfoque": ["Automatización", "Seguridad", "Confiabilidad", "Ingeniería agéntica"],
-  "stack": "Python/Django, React/TypeScript, .NET, Camunda",
-  "bio": "Convierto procesos lentos, manuales y frágiles en software rápido, automatizado y seguro. Entrego de punta a punta: bases de datos, backend, frontend, flujos de procesos de negocio, infraestructura y pruebas automatizadas, y aplico ingeniería agéntica y multiagente para multiplicar la capacidad de entrega sin bajar el estándar de pruebas, revisión de código ni seguridad."
-}</pre>
-            </div>
-        </section>
+    <section id="process">
+      <h2><span class="en">how i work with ai agents</span><span class="es">cómo trabajo con agentes de ia</span></h2>
+      <p class="lead"><span class="en">Agents multiply output; the process keeps quality. I direct, they execute, I review.</span><span class="es">Los agentes multiplican la entrega; el proceso mantiene la calidad. Yo dirijo, ellos ejecutan, yo reviso.</span></p>
+      <ol class="steps">
+        <li><div><strong><span class="en">Spec first.</span><span class="es">Primero la especificación.</span></strong> <span class="en">The requirement is written down with its exact acceptance criteria before any code.</span><span class="es">El requerimiento queda escrito con sus criterios de aceptación exactos antes de cualquier código.</span></div></li>
+        <li><div><strong><span class="en">Map before touching.</span><span class="es">Mapear antes de tocar.</span></strong> <span class="en">An explorer agent traces call graphs and the blast radius of the change.</span><span class="es">Un agente explorador traza el grafo de llamadas y el alcance del cambio.</span></div></li>
+        <li><div><strong><span class="en">Test first.</span><span class="es">Prueba primero.</span></strong> <span class="en">A failing test reproduces the problem; then the fix, in small reviewable commits.</span><span class="es">Una prueba que falla reproduce el problema; luego el arreglo, en commits pequeños y revisables.</span></div></li>
+        <li><div><strong><span class="en">Independent verification.</span><span class="es">Verificación independiente.</span></strong> <span class="en">A separate agent checks every acceptance criterion and runs the suites; risky changes get a security review.</span><span class="es">Otro agente valida cada criterio y corre las suites; los cambios riesgosos pasan por revisión de seguridad.</span></div></li>
+        <li><div><strong><span class="en">Human decides.</span><span class="es">Decide una persona.</span></strong> <span class="en">I review the diff and open the pull request. Nothing ships on an agent's word.</span><span class="es">Reviso el diff y abro el pull request. Nada sale a producción por decisión de un agente.</span></div></li>
+      </ol>
+      <p class="tags" style="margin-top:16px">Claude Code · Google Antigravity · OpenCode · MCP · <span class="en">custom skills</span><span class="es">skills propias</span></p>
+    </section>
 
-        <section id="agents" class="mb-16">
-            <div class="text-termPurple mb-2 font-bold">root@susoskymosquera:~/agents$ <span class="text-white">orchestrator status --watch</span></div>
-            <p class="lang-en text-gray-400 text-sm mb-4">I lead, agents execute. Every feature runs through a spec, parallel agents and an independent verifier before it reaches review.</p>
-            <p class="lang-es text-gray-400 text-sm mb-4">Yo dirijo, los agentes ejecutan. Cada feature pasa por una especificación, agentes en paralelo y un verificador independiente antes de llegar a revisión.</p>
+    <section id="projects">
+      <h2><span class="en">projects</span><span class="es">proyectos</span></h2>
+      <p class="lead"><span class="en">Public code you can read.</span><span class="es">Código público que puedes leer.</span></p>
+      <div class="grid">
+        <article class="card project">
+          <h3>ActIA <span class="badge">live</span></h3>
+          <p><span class="en">Turns a meeting recording into structured minutes: transcription, speaker diarization and an AI summary. Hexagonal FastAPI backend with swappable local or hosted models.</span><span class="es">Convierte la grabación de una reunión en un acta: transcripción, separación de hablantes y resumen con IA. Backend FastAPI hexagonal con modelos locales o en la nube intercambiables.</span></p>
+          <p class="tags">FastAPI · React · TypeScript · Whisper · Gemini / Ollama</p>
+          <div class="links"><a href="https://act-ia.vercel.app" target="_blank" rel="noopener">demo</a><a href="https://github.com/SusoskyMosquera/ActIA" target="_blank" rel="noopener">code</a></div>
+        </article>
+        <article class="card project">
+          <h3>FitLynx <span class="badge">production</span></h3>
+          <p><span class="en">Gym management backend: reservations by capacity, attendance and memberships. ~480 concurrent users and 1,500+ transactions in production.</span><span class="es">Backend para gimnasios: reservas por aforo, asistencia y membresías. ~480 usuarios concurrentes y más de 1.500 transacciones en producción.</span></p>
+          <p class="tags">Django REST · PostgreSQL · JWT · Docker · Nginx</p>
+          <div class="links"><a href="https://github.com/SusoskyMosquera/FitLynx-Backend" target="_blank" rel="noopener">code</a></div>
+        </article>
+        <article class="card project">
+          <h3>DocuAnalyzer API</h3>
+          <p><span class="en">Asynchronous NLP backend: texts are queued, classified by workers and stored for querying. Clean Architecture with 80%+ test coverage.</span><span class="es">Backend asíncrono de PLN: los textos se encolan, los clasifican workers y se guardan para consulta. Clean Architecture con más del 80% de cobertura.</span></p>
+          <p class="tags">FastAPI · Celery · Redis · PostgreSQL</p>
+          <div class="links"><a href="https://github.com/SusoskyMosquera/DocuAnalyzer-API" target="_blank" rel="noopener">code</a></div>
+        </article>
+        <article class="card project">
+          <h3>TaskFlow API</h3>
+          <p><span class="en">Task management API with hexagonal layers, async processing, caching and JWT authentication.</span><span class="es">API de gestión de tareas con capas hexagonales, procesamiento asíncrono, caché y autenticación JWT.</span></p>
+          <p class="tags">Django · Celery · Redis · PostgreSQL</p>
+          <div class="links"><a href="https://github.com/SusoskyMosquera/Taskflow-api" target="_blank" rel="noopener">code</a></div>
+        </article>
+        <article class="card project">
+          <h3>WATCH <span class="badge">hackathon · 2nd</span></h3>
+          <p><span class="en">Crime-hotspot tracker built in 48 hours: heatmaps, a risk model by location and a Telegram bot for citizen reports.</span><span class="es">Rastreador de zonas de delito construido en 48 horas: mapas de calor, modelo de riesgo por ubicación y bot de Telegram para reportes ciudadanos.</span></p>
+          <p class="tags">Django · scikit-learn · Folium · Telegram API</p>
+          <div class="links"><a href="https://github.com/SusoskyMosquera/WATCH-VILLAVO" target="_blank" rel="noopener">code</a></div>
+        </article>
+        <article class="card project">
+          <h3>Olimpo Box <span class="badge">client</span></h3>
+          <p><span class="en">Static website for a local gym that sends visitors straight to WhatsApp. No database, no forms, zero hosting cost.</span><span class="es">Sitio estático para un gimnasio local que lleva a los visitantes directo a WhatsApp. Sin base de datos ni formularios, con costo de hosting cero.</span></p>
+          <p class="tags">Astro · TypeScript · Vercel</p>
+          <div class="links"><a href="https://olimpo-box.vercel.app" target="_blank" rel="noopener">site</a><a href="https://github.com/SusoskyMosquera/olimpo-box" target="_blank" rel="noopener">code</a></div>
+        </article>
+      </div>
+    </section>
 
-            <div class="bg-[#0a0a0a] border border-gray-800 p-4 mb-6 overflow-x-auto text-xs md:text-sm">
-<pre class="text-gray-500 leading-relaxed"><span class="text-white">spec.md</span> ──▶ <span class="text-termPurple">[orchestrator]</span> ──┬──▶ <span class="text-termBlue">[explorer]</span>  maps code, blast radius
-                             ├──▶ <span class="text-termGreen">[builder]</span>   writes code + tests (TDD)
-                             ├──▶ <span class="text-yellow-400">[verifier]</span>  runs suites, checks every spec
-                             └──▶ <span class="text-termRed">[reviewer]</span>  security / reliability lenses
-                                         │
-                                         ▼
-                                  <span class="text-white">pull request</span> ──▶ <span class="text-termPurple">human approval</span></pre>
-            </div>
+    <section id="experience">
+      <h2><span class="en">experience</span><span class="es">experiencia</span></h2>
+      <div class="job">
+        <header><h3>Cormacarena · Software Engineer (Full-Stack)</h3><span class="when"><span class="en">Sep 2025 – present</span><span class="es">sep 2025 – actual</span></span></header>
+        <ul>
+          <li><span class="en">Build and maintain the institution's core platform and its online permits platform with Django REST, React/TypeScript, .NET and Camunda.</span><span class="es">Construyo y mantengo la plataforma central de la entidad y su plataforma de trámites en línea con Django REST, React/TypeScript, .NET y Camunda.</span></li>
+          <li><span class="en">Defined the team's standard for AI-assisted development.</span><span class="es">Definí el estándar del equipo para el desarrollo asistido por IA.</span></li>
+          <li><span class="en">Strengthened access control and personal-data protection in line with Colombian regulation.</span><span class="es">Reforcé el control de acceso y la protección de datos personales conforme a la normativa colombiana.</span></li>
+        </ul>
+      </div>
+      <div class="job">
+        <header><h3><span class="en">Gobernación del Meta · Backend Developer</span><span class="es">Gobernación del Meta · Desarrollador Backend</span></h3><span class="when"><span class="en">Oct 2025 – Mar 2026</span><span class="es">oct 2025 – mar 2026</span></span></header>
+        <ul>
+          <li><span class="en">Backend for sensitive data with Django REST, PostgreSQL and JWT; tuned Gunicorn concurrency.</span><span class="es">Backend para datos sensibles con Django REST, PostgreSQL y JWT; ajusté la concurrencia de Gunicorn.</span></li>
+          <li><span class="en">Standardized environments with Docker Compose and automated PostgreSQL backups.</span><span class="es">Estandaricé entornos con Docker Compose y automaticé los respaldos de PostgreSQL.</span></li>
+        </ul>
+      </div>
+      <div class="job">
+        <header><h3><span class="en">Freelance · Backend Developer</span><span class="es">Independiente · Desarrollador Backend</span></h3><span class="when"><span class="en">Sep 2023 – Oct 2025</span><span class="es">sep 2023 – oct 2025</span></span></header>
+        <ul>
+          <li><span class="en">Built backends and sites for small businesses; FitLynx runs in production. See projects.</span><span class="es">Construí backends y sitios para pequeños negocios; FitLynx está en producción. Ver proyectos.</span></li>
+        </ul>
+      </div>
+      <div class="job">
+        <header><h3><span class="en">Universidad de los Llanos · B.Sc. Systems Engineering</span><span class="es">Universidad de los Llanos · Ingeniero de Sistemas</span></h3><span class="when"><span class="en">Graduated Sep 2026</span><span class="es">Graduado sep 2026</span></span></header>
+        <ul>
+          <li><span class="en">Teaching assistant in Linear Algebra and Stochastic Processes (2023 – 2025).</span><span class="es">Monitor de Álgebra Lineal y Procesos Estocásticos (2023 – 2025).</span></li>
+          <li><span class="en">Courses: Automations with n8n &amp; AI (Raiola Networks, 2026), AI Bootcamp (CUN, 2025).</span><span class="es">Cursos: Automatizaciones con n8n e IA (Raiola Networks, 2026), Bootcamp de IA (CUN, 2025).</span></li>
+        </ul>
+      </div>
+    </section>
 
-            <div id="agent-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    <section id="skills">
+      <h2>stack</h2>
+      <dl class="skills">
+        <dt><span class="en">AI &amp; agents</span><span class="es">IA y agentes</span></dt><dd>Claude Code, Google Antigravity, OpenCode, MCP, Gemini API</dd>
+        <dt>Backend</dt><dd>Python, Django, DRF, FastAPI, C#/.NET, Celery</dd>
+        <dt>Frontend</dt><dd>React, TypeScript, Redux Toolkit, Material UI, Angular</dd>
+        <dt><span class="en">Data &amp; workflows</span><span class="es">Datos y flujos</span></dt><dd>PostgreSQL, SQL Server, Redis, MinIO, Camunda (BPMN/DMN)</dd>
+        <dt>DevOps</dt><dd>Docker, Linux, Nginx, GitHub Actions, Jenkins, Vault</dd>
+        <dt><span class="en">Testing</span><span class="es">Pruebas</span></dt><dd>Playwright, pytest, Vitest, TDD</dd>
+        <dt><span class="en">Languages</span><span class="es">Idiomas</span></dt><dd><span class="en">Spanish (native), English (C1)</span><span class="es">Español (nativo), inglés (C1)</span></dd>
+      </dl>
+    </section>
 
-            <div class="mt-4 text-xs text-termDim">
-                <span class="lang-en">toolchain: Claude Code · Google Antigravity · OpenCode · MCP · custom skills</span>
-                <span class="lang-es">herramientas: Claude Code · Google Antigravity · OpenCode · MCP · skills propias</span>
-            </div>
-        </section>
+    <footer>
+      Villavicencio, Colombia · <span class="en">open to remote roles</span><span class="es">disponible para trabajo remoto</span> · <a href="mailto:felipemsquera68@gmail.com">felipemsquera68@gmail.com</a>
+    </footer>
 
-        <section id="experience" class="mb-16">
-            <div class="text-termPurple mb-4 font-bold">root@susoskymosquera:~/experience$ <span class="text-white">tail -f career.log</span></div>
-            <div class="space-y-8 border-l border-gray-800 pl-6 ml-2">
-                
-                <div class="relative">
-                    <div class="absolute -left-[31px] top-0 w-3 h-3 bg-termGreen rounded-full"></div>
-                    <div class="text-white font-bold text-lg">CORMACARENA <span class="text-termDim text-sm font-normal">| Software Engineer (Full-Stack)</span></div>
-                    <div class="text-termDim text-xs mb-2"><span class="lang-en">Sep 2025 - Present</span><span class="lang-es">Sep 2025 - Actual</span> | Villavicencio, Meta</div>
+  </div>
 
-                    <ul class="lang-en list-none space-y-2 text-gray-400 text-sm">
-                        <li><span class="text-termPurple">>></span> Develop and maintain the institution's core platform and its online permits platform end to end with <span class="text-white">Django REST Framework</span>, <span class="text-white">React</span>/<span class="text-white">TypeScript</span>, <span class="text-white">.NET</span> and <span class="text-white">Camunda</span>, serving staff and citizens.</li>
-                        <li><span class="text-termPurple">>></span> Increased personal delivery throughput about five-fold with agentic and multi-agent workflows (<span class="text-white">Claude Code</span>, <span class="text-white">Google Antigravity</span>, <span class="text-white">OpenCode</span>) and defined the team's standard for AI-assisted development.</li>
-                        <li><span class="text-termPurple">>></span> Built a multimodal AI pipeline that splits and classifies scanned documents automatically, replacing a manual classification process.</li>
-                        <li><span class="text-termPurple">>></span> Modeled and integrated business-process workflows (<span class="text-white">BPMN/DMN</span>) for more than 15 environmental permit procedures available to citizens online.</li>
-                        <li><span class="text-termPurple">>></span> Automated recurring operational work (deadline tracking, delivery monitoring, backups, documentation), freeing staff and developer hours.</li>
-                        <li><span class="text-termPurple">>></span> Improved response times of high-traffic screens through indexing and query optimization, and strengthened access control and personal-data protection.</li>
-                        <li><span class="text-termPurple">>></span> Raised release reliability with <span class="text-white">CI/CD</span> pipelines and secrets management, and replaced manual regression testing with <span class="text-white">Playwright</span>, <span class="text-white">pytest</span> and <span class="text-white">Vitest</span> suites.</li>
-                    </ul>
-                    <ul class="lang-es list-none space-y-2 text-gray-400 text-sm">
-                        <li><span class="text-termPurple">>></span> Desarrollo y mantengo de punta a punta la plataforma central de la entidad y su plataforma de trámites en línea con <span class="text-white">Django REST Framework</span>, <span class="text-white">React</span>/<span class="text-white">TypeScript</span>, <span class="text-white">.NET</span> y <span class="text-white">Camunda</span>, para funcionarios y ciudadanos.</li>
-                        <li><span class="text-termPurple">>></span> Multipliqué por cerca de cinco mi capacidad de entrega con flujos agénticos y multiagente (<span class="text-white">Claude Code</span>, <span class="text-white">Google Antigravity</span>, <span class="text-white">OpenCode</span>) y definí el estándar del equipo para el desarrollo asistido por IA.</li>
-                        <li><span class="text-termPurple">>></span> Construí un pipeline de IA multimodal que separa y clasifica documentos escaneados de forma automática, en reemplazo de un proceso manual.</li>
-                        <li><span class="text-termPurple">>></span> Modelé e integré flujos de procesos de negocio (<span class="text-white">BPMN/DMN</span>) para más de 15 trámites ambientales disponibles en línea para la ciudadanía.</li>
-                        <li><span class="text-termPurple">>></span> Automaticé tareas operativas recurrentes (control de plazos, monitoreo de envíos, respaldos, documentación), liberando horas de trabajo.</li>
-                        <li><span class="text-termPurple">>></span> Mejoré los tiempos de respuesta de pantallas de alto tráfico con indexación y optimización de consultas, y reforcé el control de acceso y la protección de datos personales.</li>
-                        <li><span class="text-termPurple">>></span> Aumenté la confiabilidad de las entregas con pipelines de <span class="text-white">CI/CD</span> y gestión de secretos, y reemplacé las pruebas de regresión manuales con suites de <span class="text-white">Playwright</span>, <span class="text-white">pytest</span> y <span class="text-white">Vitest</span>.</li>
-                    </ul>
-                </div>
-
-                <div class="relative">
-                    <div class="absolute -left-[31px] top-0 w-3 h-3 bg-termPurple rounded-full"></div>
-                    <div class="text-white font-bold text-lg">GOBERNACIÓN DEL META <span class="text-termDim text-sm font-normal">| Backend Developer</span></div>
-                    <div class="text-termDim text-xs mb-2">Oct 2025 - Mar 2026 | Villavicencio, Meta</div>
-
-                    <ul class="lang-en list-none space-y-2 text-gray-400 text-sm">
-                        <li><span class="text-termPurple">>></span> Architected backend systems with <span class="text-white">Django REST Framework</span> and <span class="text-white">PostgreSQL</span>, handling sensitive data with secure <span class="text-white">JWT</span>-based authentication.</li>
-                        <li><span class="text-termPurple">>></span> Optimized query performance and request handling through <span class="text-white">Gunicorn</span> concurrency tuning.</li>
-                        <li><span class="text-termPurple">>></span> Standardized development and deployment environments with <span class="text-white">Docker Compose</span>, eliminating configuration inconsistencies.</li>
-                        <li><span class="text-termPurple">>></span> Automated PostgreSQL backups with <span class="text-white">CRON</span> and <span class="text-white">Bash</span> scripts, ensuring data reliability and recovery.</li>
-                    </ul>
-                    <ul class="lang-es list-none space-y-2 text-gray-400 text-sm">
-                        <li><span class="text-termPurple">>></span> Diseñé sistemas backend con <span class="text-white">Django REST Framework</span> y <span class="text-white">PostgreSQL</span> para el manejo de datos sensibles con autenticación segura basada en <span class="text-white">JWT</span>.</li>
-                        <li><span class="text-termPurple">>></span> Optimicé consultas y el manejo de peticiones ajustando la concurrencia de <span class="text-white">Gunicorn</span>.</li>
-                        <li><span class="text-termPurple">>></span> Estandaricé los entornos con <span class="text-white">Docker Compose</span>, eliminando inconsistencias de configuración.</li>
-                        <li><span class="text-termPurple">>></span> Automaticé los respaldos de PostgreSQL con <span class="text-white">CRON</span> y scripts en <span class="text-white">Bash</span>, garantizando la confiabilidad y recuperación de los datos.</li>
-                    </ul>
-                </div>
-
-                <div class="relative">
-                    <div class="absolute -left-[31px] top-0 w-3 h-3 bg-termBlue rounded-full"></div>
-                    <div class="text-white font-bold text-lg">FREELANCE <span class="text-termDim text-sm font-normal">| Backend Developer</span></div>
-                    <div class="text-termDim text-xs mb-2">Sep 2023 - Oct 2025 | Villavicencio, Meta</div>
-
-                    <ul class="lang-en list-none space-y-2 text-gray-400 text-sm">
-                        <li><span class="text-termPurple">>></span> Built and shipped production backends with <span class="text-white">Django</span>, <span class="text-white">FastAPI</span>, <span class="text-white">PostgreSQL</span>, <span class="text-white">Redis</span> and <span class="text-white">Celery</span>, deployed with <span class="text-white">Docker</span> and <span class="text-white">Nginx</span>. See ./proj.py.</li>
-                    </ul>
-                    <ul class="lang-es list-none space-y-2 text-gray-400 text-sm">
-                        <li><span class="text-termPurple">>></span> Construí y puse en producción backends con <span class="text-white">Django</span>, <span class="text-white">FastAPI</span>, <span class="text-white">PostgreSQL</span>, <span class="text-white">Redis</span> y <span class="text-white">Celery</span>, desplegados con <span class="text-white">Docker</span> y <span class="text-white">Nginx</span>. Ver ./proj.py.</li>
-                    </ul>
-                </div>
-
-                <div class="relative">
-                    <div class="absolute -left-[31px] top-0 w-3 h-3 bg-gray-600 rounded-full"></div>
-                    <div class="text-white font-bold text-lg">UNIVERSIDAD DE LOS LLANOS <span class="text-termDim text-sm font-normal text-termPurple">| <span class="lang-en">TA</span><span class="lang-es">Monitor</span></span></div>
-                    <div class="text-termDim text-xs mb-2">Feb 2023 - July 2025</div>
-                    
-                    <ul class="lang-en list-none space-y-2 text-gray-400 text-sm">
-                        <li><span class="text-termPurple">>></span> Delivered advanced mentorship in <span class="text-white">Stochastic Processes</span> and <span class="text-white">Linear Algebra</span> (Mathematical Foundations of AI).</li>
-                        <li><span class="text-termPurple">>></span> Optimized learning methodologies for 120+ Engineering students.</li>
-                    </ul>
-                    <ul class="lang-es list-none space-y-2 text-gray-400 text-sm">
-                        <li><span class="text-termPurple">>></span> Mentoría avanzada en <span class="text-white">Procesos Estocásticos</span> y <span class="text-white">Álgebra Lineal</span> (Fundamentos matemáticos de IA).</li>
-                        <li><span class="text-termPurple">>></span> Optimización de metodologías de aprendizaje para más de 120 estudiantes de Ingeniería.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" class="mb-16">
-            <div class="text-termPurple mb-4 font-bold">root@susoskymosquera:~/projects$ <span class="text-white">nano projects.py</span></div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                
-                <div class="border border-gray-800 bg-[#0a0a0a] p-5 hover:border-termGreen transition-colors group">
-                    <div class="flex justify-between items-start mb-4">
-                        <h3 class="text-white font-bold text-lg group-hover:text-termGreen">FitLynx Gym SaaS</h3>
-                        <span class="text-xs bg-gray-900 text-termBlue px-2 py-1 rounded">Production</span>
-                    </div>
-                    <p class="lang-en text-gray-400 text-sm mb-4">Scalable gym management backend supporting ~480 concurrent users and 1,500+ transactions in production, deployed with Docker and Nginx.</p>
-                    <p class="lang-es text-gray-400 text-sm mb-4">Backend escalable para gimnasios con ~480 usuarios concurrentes y más de 1.500 transacciones en producción, desplegado con Docker y Nginx.</p>
-                    <div class="text-xs text-termDim font-mono">
-                        <span class="mr-2">#Django</span>
-                        <span class="mr-2">#PostgreSQL</span>
-                        <span class="mr-2">#Docker</span>
-                        <span class="mr-2">#Nginx</span>
-                    </div>
-                </div>
-
-                <div class="border border-gray-800 bg-[#0a0a0a] p-5 hover:border-termGreen transition-colors group">
-                    <div class="flex justify-between items-start mb-4">
-                        <h3 class="text-white font-bold text-lg group-hover:text-termGreen">DocuAnalyzer API</h3>
-                        <span class="text-xs bg-gray-900 text-termBlue px-2 py-1 rounded">80%+ coverage</span>
-                    </div>
-                    <p class="lang-en text-gray-400 text-sm mb-4">Asynchronous NLP backend with Clean Architecture: documents are queued, processed in workers and served through a typed API.</p>
-                    <p class="lang-es text-gray-400 text-sm mb-4">Backend asíncrono de PLN con Clean Architecture: los documentos se encolan, se procesan en workers y se sirven por una API tipada.</p>
-                    <div class="text-xs text-termDim font-mono">
-                        <span class="mr-2">#FastAPI</span>
-                        <span class="mr-2">#Celery</span>
-                        <span class="mr-2">#Redis</span>
-                        <span class="mr-2">#PostgreSQL</span>
-                    </div>
-                </div>
-
-                <div class="border border-gray-800 bg-[#0a0a0a] p-5 hover:border-termGreen transition-colors group">
-                    <div class="flex justify-between items-start mb-4">
-                        <h3 class="text-white font-bold text-lg group-hover:text-termGreen">TaskFlow API</h3>
-                        <span class="text-xs bg-gray-900 text-gray-400 px-2 py-1 rounded">Backend</span>
-                    </div>
-                    <p class="lang-en text-gray-400 text-sm mb-4">Task management backend with async processing, caching and JWT authentication.</p>
-                    <p class="lang-es text-gray-400 text-sm mb-4">Backend de gestión de tareas con procesamiento asíncrono, caché y autenticación JWT.</p>
-                    <div class="text-xs text-termDim font-mono">
-                        <span class="mr-2">#Django</span>
-                        <span class="mr-2">#Celery</span>
-                        <span class="mr-2">#Redis</span>
-                        <span class="mr-2">#JWT</span>
-                    </div>
-                </div>
-
-                <div class="border border-gray-800 bg-[#0a0a0a] p-5 hover:border-termGreen transition-colors group">
-                    <div class="flex justify-between items-start mb-4">
-                        <h3 class="text-white font-bold text-lg group-hover:text-termGreen">Theft Alert System</h3>
-                        <span class="text-xs bg-gray-900 text-termPurple px-2 py-1 rounded">Hackathon 2nd Place</span>
-                    </div>
-                    <p class="lang-en text-gray-400 text-sm mb-4">Real-time public safety alert prototype built in 48 hours. Folium heatmaps and Telegram API for instant citizen alerts.</p>
-                    <p class="lang-es text-gray-400 text-sm mb-4">Prototipo de alertas de seguridad ciudadana en tiempo real construido en 48 horas. Mapas de calor con Folium y API de Telegram para alertas inmediatas.</p>
-                    <div class="text-xs text-termDim font-mono">
-                        <span class="mr-2">#GeoSpatial</span>
-                        <span class="mr-2">#TelegramAPI</span>
-                        <span class="mr-2">#Python</span>
-                    </div>
-                </div>
-
-                <div class="border border-gray-800 bg-[#0a0a0a] p-5 hover:border-termGreen transition-colors group">
-                    <div class="flex justify-between items-start mb-4">
-                        <h3 class="text-white font-bold text-lg group-hover:text-termGreen">Deep Learning Sentiment</h3>
-                        <span class="text-xs bg-gray-900 text-gray-400 px-2 py-1 rounded">R&D</span>
-                    </div>
-                    <p class="lang-en text-gray-400 text-sm mb-4">NLP model using TensorFlow/Keras (LSTM/GRU) exposed via FastAPI for real-time text analysis.</p>
-                    <p class="lang-es text-gray-400 text-sm mb-4">Modelo NLP usando TensorFlow/Keras (LSTM/GRU) expuesto vía FastAPI para análisis de texto en tiempo real.</p>
-                    <div class="text-xs text-termDim font-mono">
-                        <span class="mr-2">#TensorFlow</span>
-                        <span class="mr-2">#FastAPI</span>
-                        <span class="mr-2">#AI</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="certs" class="mb-16">
-            <div class="text-termPurple mb-4 font-bold">root@susoskymosquera:~/certs$ <span class="text-white">cat licenses.pem</span></div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="border border-gray-800 bg-[#0a0a0a] p-4 font-mono text-xs text-gray-400 group hover:border-termGreen transition-colors">
-                    <div class="text-termGreen mb-2 font-bold">-----BEGIN CERTIFICATE-----</div>
-                    <div class="mb-2 text-white font-bold text-sm">Automations with N8N & AI</div>
-                    <div class="space-y-1 text-termDim">
-                        <div>ISSUER: Raiola Networks</div>
-                        <div>DATE: Jan 2026</div>
-                        <div>ID: N8N-AUTO-AI-V1</div>
-                    </div>
-                    <div class="mt-3 break-all opacity-50 text-[10px]">
-                        MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA...
-                    </div>
-                    <div class="text-termGreen mt-2 font-bold">-----END CERTIFICATE-----</div>
-                </div>
-                <div class="border border-gray-800 bg-[#0a0a0a] p-4 font-mono text-xs text-gray-400 group hover:border-termGreen transition-colors">
-                    <div class="text-termGreen mb-2 font-bold">-----BEGIN CERTIFICATE-----</div>
-                    <div class="mb-2 text-white font-bold text-sm">Artificial Intelligence Bootcamp</div>
-                    <div class="space-y-1 text-termDim">
-                        <div>ISSUER: CUN Corporation</div>
-                        <div>DATE: Oct 2025</div>
-                        <div>ID: AI-BOOTCAMP-CUN</div>
-                    </div>
-                    <div class="mt-3 break-all opacity-50 text-[10px]">
-                        7f8a9d1c2b3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9...
-                    </div>
-                    <div class="text-termGreen mt-2 font-bold">-----END CERTIFICATE-----</div>
-                </div>
-            </div>
-        </section>
-
-        <section id="skills" class="mb-16">
-            <div class="text-termPurple mb-2 font-bold">root@susoskymosquera:~/skills$ <span class="text-white">cat stack.yml</span></div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div class="bg-[#0f0f0f] p-4 border border-termPurple/50">
-                    <h3 class="text-termPurple border-b border-gray-700 pb-2 mb-2">AI_Agentic:</h3>
-                    <ul class="text-sm text-gray-400 space-y-1">
-                        <li>- Claude Code, Google Antigravity, OpenCode</li>
-                        <li>- Multi-agent orchestration</li>
-                        <li>- MCP & custom agent skills</li>
-                        <li>- Gemini API (multimodal)</li>
-                        <li>- Spec-driven development</li>
-                    </ul>
-                </div>
-                <div class="bg-[#0f0f0f] p-4 border border-gray-800">
-                    <h3 class="text-white border-b border-gray-700 pb-2 mb-2">Backend_Core:</h3>
-                    <ul class="text-sm text-gray-400 space-y-1">
-                        <li>- Python (Django, DRF, FastAPI)</li>
-                        <li>- C# / .NET</li>
-                        <li>- Celery & async workers</li>
-                        <li>- REST API design, JWT</li>
-                    </ul>
-                </div>
-                <div class="bg-[#0f0f0f] p-4 border border-gray-800">
-                    <h3 class="text-white border-b border-gray-700 pb-2 mb-2">Frontend:</h3>
-                    <ul class="text-sm text-gray-400 space-y-1">
-                        <li>- React, TypeScript, Redux Toolkit</li>
-                        <li>- Material UI, Vite</li>
-                        <li>- Angular</li>
-                    </ul>
-                </div>
-                <div class="bg-[#0f0f0f] p-4 border border-gray-800">
-                    <h3 class="text-white border-b border-gray-700 pb-2 mb-2">Data_Workflow:</h3>
-                    <ul class="text-sm text-gray-400 space-y-1">
-                        <li>- PostgreSQL, SQL Server, MySQL</li>
-                        <li>- Redis, MinIO</li>
-                        <li>- Camunda (BPMN / DMN)</li>
-                    </ul>
-                </div>
-                <div class="bg-[#0f0f0f] p-4 border border-gray-800">
-                    <h3 class="text-white border-b border-gray-700 pb-2 mb-2">DevOps_Infra:</h3>
-                    <ul class="text-sm text-gray-400 space-y-1">
-                        <li>- Docker, Linux, Nginx</li>
-                        <li>- GitHub Actions, Jenkins</li>
-                        <li>- HashiCorp Vault</li>
-                    </ul>
-                </div>
-                <div class="bg-[#0f0f0f] p-4 border border-gray-800">
-                    <h3 class="text-white border-b border-gray-700 pb-2 mb-2">Testing_Practices:</h3>
-                    <ul class="text-sm text-gray-400 space-y-1">
-                        <li>- Playwright, pytest, Vitest, TDD</li>
-                        <li>- Clean Architecture, SOLID</li>
-                        <li>- CI/CD, Gitflow</li>
-                        <li>- EN C1 / ES native</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="mb-12">
-            <div class="text-termPurple mb-4 font-bold">root@susoskymosquera:~$ <span class="text-white">./contact_me.sh</span></div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <a href="mailto:felipemsquera68@gmail.com" class="group block border border-gray-800 p-6 hover:border-termGreen transition-colors bg-[#0a0a0a]">
-                    <div class="text-xs text-termDim mb-1">Method: SMTP</div>
-                    <div class="text-white font-bold group-hover:text-termGreen break-words truncate">felipemsquera68@gmail.com</div>
-                </a>
-                
-                <a href="https://www.linkedin.com/in/susosky/" target="_blank" class="group block border border-gray-800 p-6 hover:border-blue-500 transition-colors bg-[#0a0a0a]">
-                    <div class="text-xs text-termDim mb-1">Method: HTTP/GET</div>
-                    <div class="text-white font-bold group-hover:text-blue-500">linkedin/susosky</div>
-                </a>
-
-                <a href="https://github.com/susoskyMosquera" target="_blank" class="group block border border-gray-800 p-6 hover:border-termPurple transition-colors bg-[#0a0a0a]">
-                    <div class="text-xs text-termDim mb-1">Method: GIT/CLONE</div>
-                    <div class="text-white font-bold group-hover:text-termPurple">github/susoskyMosquera</div>
-                </a>
-            </div>
-        </section>
-
-        <section class="mb-12 border-t border-gray-800 pt-6">
-            <div class="text-xs text-termDim mb-2"># VISITOR TERMINAL (Interactive)</div>
-            <div id="terminal-output" class="text-gray-400 text-sm font-mono space-y-1 mb-2">
-                <div class="lang-en">Type 'help' to see available commands.</div>
-                <div class="lang-es">Escribe 'ayuda' para ver los comandos.</div>
-            </div>
-            <div class="flex items-center gap-2 text-sm font-mono">
-                <span class="text-termPurple font-bold">visitor@susoskymosquera:~$</span>
-                <input type="text" id="cli-input" class="bg-transparent border-none outline-none text-white w-full focus:ring-0" autocomplete="off">
-            </div>
-        </section>
-
-        <footer class="border-t border-gray-800 pt-6 mt-12">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
-                <div>
-                    <span class="text-green-500 animate-pulse">●</span> 4 agents online | Uptime: <span id="uptime">0</span>s
-                    <div class="text-termDim mt-1">tokens processed: <span id="token-count" class="text-termPurple">0</span></div>
-                </div>
-                <div class="bg-[#080808] p-3 border border-gray-800 h-24 overflow-hidden relative">
-                    <div class="absolute top-1 right-2 text-[10px] text-gray-500">AGENT_ACTIVITY</div>
-                    <div id="traffic-logs" class="space-y-1 text-gray-500"></div>
-                </div>
-            </div>
-        </footer>
-
-    </div>
-
-    <script>
-        // --- LANGUAGE SWITCHER LOGIC ---
-        const langBtn = document.getElementById('lang-btn');
-        const bodyEl = document.body;
-        let isSpanish = false;
-
-        langBtn.addEventListener('click', () => {
-            isSpanish = !isSpanish;
-            if (isSpanish) {
-                bodyEl.classList.add('spanish-mode');
-                langBtn.innerHTML = '[ EN / <span class="text-termGreen font-bold">ES</span> ]';
-                updateTypewriterText();
-            } else {
-                bodyEl.classList.remove('spanish-mode');
-                langBtn.innerHTML = '[ <span class="text-termGreen font-bold">EN</span> / ES ]';
-                updateTypewriterText();
-            }
-        });
-
-        // --- BOOT SEQUENCE ---
-        const bootScreen = document.getElementById('boot-screen');
-        const bootLogsContainer = document.getElementById('boot-logs');
-        const mainUi = document.getElementById('main-ui');
-
-        const bootMessages = [
-            "[ OK ] Loaded runtime: python 3.12 · node 22 · dotnet 8",
-            "[ INFO ] Connecting MCP servers...",
-            "[ OK ] MCP: filesystem · git · postgres · browser",
-            "[ INFO ] Loading agent skills from ~/.claude/skills...",
-            "[ OK ] 14 skills indexed",
-            "[ INFO ] Spawning agents...",
-            "[ OK ] orchestrator   ready",
-            "[ OK ] explorer       ready",
-            "[ OK ] builder        ready",
-            "[ OK ] verifier       ready",
-            "[ OK ] CI/CD pipelines attached",
-            "[ DONE ] Multi-agent workspace online. Human in the loop: Felipe."
-        ];
-
-        let delay = 0;
-        bootMessages.forEach((msg) => {
-            setTimeout(() => {
-                const p = document.createElement('div');
-                p.innerHTML = msg.replace('[ OK ]', '<span class="text-green-500">[ OK ]</span>')
-                                 .replace('[ INFO ]', '<span class="text-blue-500">[ INFO ]</span>')
-                                 .replace('[ DONE ]', '<span class="text-termPurple">[ DONE ]</span>');
-                bootLogsContainer.appendChild(p);
-                window.scrollTo(0, document.body.scrollHeight);
-            }, delay);
-            delay += Math.floor(Math.random() * 200) + 100;
-        });
-
-        setTimeout(() => {
-            bootScreen.style.opacity = '0';
-            setTimeout(() => {
-                bootScreen.remove();
-                document.body.classList.remove('booting');
-                mainUi.classList.remove('opacity-0');
-                startTyping();
-                startLiveLogs();
-                document.getElementById('cli-input').focus();
-            }, 500);
-        }, delay + 500);
-
-        // --- TYPING EFFECT ---
-        let typewriterTimeout;
-        const typeElement = document.getElementById('typewriter-command');
-        
-        function updateTypewriterText() {
-            clearTimeout(typewriterTimeout);
-            typeElement.innerHTML = '';
-            startTyping();
-        }
-
-        function startTyping() {
-            const text = isSpanish ? "orchestrate --agents=4 ./mostrar_perfil.sh" : "orchestrate --agents=4 ./display_profile.sh";
-            let i = 0;
-            function type() {
-                if (i < text.length) {
-                    typeElement.innerHTML += text.charAt(i);
-                    i++;
-                    typewriterTimeout = setTimeout(type, 50 + Math.random() * 50);
-                }
-            }
-            type();
-        }
-
-        // --- AGENT SIMULATOR ---
-        const AGENTS = [
-            { name: 'orchestrator', color: 'text-termPurple', border: 'border-termPurple/60', tasks: [
-                'splitting spec into 3 tasks', 'routing task T2 to builder', 'waiting on verifier verdict', 'merging results into PR draft', 'reading spec.md' ] },
-            { name: 'explorer', color: 'text-termBlue', border: 'border-termBlue/60', tasks: [
-                'mapping call graph of services/', 'measuring blast radius', 'reading selectors/ (12 files)', 'tracing N+1 in list endpoint', 'indexing repo with codegraph' ] },
-            { name: 'builder', color: 'text-termGreen', border: 'border-termGreen/60', tasks: [
-                'writing failing test (RED)', 'implementing service layer', 'tests green, refactoring', 'adding select_related to selector', 'writing React component + Vitest' ] },
-            { name: 'verifier', color: 'text-yellow-400', border: 'border-yellow-400/60', tasks: [
-                'running pytest (412 passed)', 'running Playwright e2e', 'checking S1-S4 against spec', 'diffing behavior vs base commit', 'security lens: no secrets leaked' ] }
-        ];
-        const STATES = [
-            { label: 'RUNNING', cls: 'text-termGreen' },
-            { label: 'THINKING', cls: 'text-termPurple' },
-            { label: 'RUNNING', cls: 'text-termGreen' },
-            { label: 'IDLE', cls: 'text-termDim' }
-        ];
-        const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-
-        function renderAgents() {
-            const grid = document.getElementById('agent-grid');
-            grid.innerHTML = AGENTS.map((a, i) => `
-                <div class="bg-[#0a0a0a] border ${a.border} p-4 text-xs font-mono">
-                    <div class="flex justify-between items-center mb-3">
-                        <span class="${a.color} font-bold text-sm">[${a.name}]</span>
-                        <span id="agent-state-${i}" class="text-termGreen">● RUNNING</span>
-                    </div>
-                    <div class="text-gray-400 min-h-[2.5rem]">&gt; <span id="agent-task-${i}">${a.tasks[0]}</span><span class="cursor-blink">_</span></div>
-                    <div class="mt-3 h-1 bg-gray-900"><div id="agent-bar-${i}" class="h-1 bg-current ${a.color} transition-all duration-700" style="width: 20%"></div></div>
-                </div>`).join('');
-        }
-
-        function tickAgent(i) {
-            const a = AGENTS[i];
-            const state = pick(STATES);
-            const stateEl = document.getElementById(`agent-state-${i}`);
-            stateEl.className = state.cls;
-            stateEl.textContent = `● ${state.label}`;
-            document.getElementById(`agent-task-${i}`).textContent = state.label === 'IDLE' ? 'waiting for next task' : pick(a.tasks);
-            document.getElementById(`agent-bar-${i}`).style.width = `${state.label === 'IDLE' ? 100 : 10 + Math.floor(Math.random() * 85)}%`;
-            return a;
-        }
-
-        function startLiveLogs() {
-            renderAgents();
-            const logContainer = document.getElementById('traffic-logs');
-            let tokens = 0;
-
-            setInterval(() => {
-                const i = Math.floor(Math.random() * AGENTS.length);
-                const a = tickAgent(i);
-                const task = document.getElementById(`agent-task-${i}`).textContent;
-
-                const line = document.createElement('div');
-                line.className = 'text-[10px] whitespace-nowrap';
-                line.innerHTML = `<span class="text-termDim">${new Date().toTimeString().split(' ')[0]}</span> <span class="${a.color}">[${a.name}]</span> ${task}`;
-                logContainer.prepend(line);
-                if (logContainer.children.length > 5) logContainer.lastChild.remove();
-
-                tokens += 800 + Math.floor(Math.random() * 4000);
-                document.getElementById('token-count').innerText = tokens.toLocaleString('en-US');
-            }, 1800);
-
-            let sec = 0;
-            setInterval(() => { document.getElementById('uptime').innerText = sec++; }, 1000);
-        }
-
-        // --- INTERACTIVE TERMINAL ---
-        const input = document.getElementById('cli-input');
-        const output = document.getElementById('terminal-output');
-
-        input.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter') {
-                const cmd = this.value.trim().toLowerCase();
-                this.value = '';
-                output.innerHTML += `<div class="text-gray-500">visitor@susoskymosquera:~$ ${cmd}</div>`;
-
-                let response = "";
-                
-                // EASTER EGG
-                if (cmd === 'rm -rf /' || cmd === 'rm -rf *') {
-                    output.innerHTML += `<div class="text-red-500 font-bold animate-pulse">CRITICAL ERROR: DELETING SYSTEM32... JUST KIDDING. DON'T DO THAT.</div>`;
-                    window.scrollTo(0, document.body.scrollHeight);
-                    return;
-                }
-
-                // SPANISH LOGIC
-                if (isSpanish) {
-                    switch(cmd) {
-                        case 'ayuda':
-                        case 'help':
-                            response = "Comandos disponibles: <span class='text-termGreen'>perfil, agentes, skills, proyectos, certs, email, borrar, fecha, sudo</span>";
-                            break;
-                        case 'perfil':
-                        case 'about':
-                            response = "Software Engineer Full-Stack. Convierto procesos lentos y manuales en software rápido, automatizado y seguro, con ingeniería multiagente.";
-                            break;
-                        case 'agentes':
-                        case 'agents':
-                            response = AGENTS.map((a, i) => `<span class='${a.color}'>[${a.name}]</span> ${document.getElementById('agent-state-' + i).textContent}`).join('<br>') + "<br>Humano a cargo: Felipe.";
-                            break;
-                        case 'skills':
-                            response = "Agentes IA (Claude Code, Antigravity, OpenCode, MCP), Python (Django/FastAPI), React/TypeScript, .NET, Camunda, PostgreSQL, Docker.";
-                            break;
-                        case 'proyectos':
-                        case 'projects':
-                             response = "Cargando módulo... FitLynx (Prod), DocuAnalyzer API, TaskFlow API, TheftAlert (Hackathon), AI Sentiment.";
-                             break;
-                        case 'certs':
-                            response = "Listando certificados: N8N Automation, AI Bootcamp (CUN).";
-                            break;
-                        case 'email':
-                            response = "Abriendo cliente de correo...";
-                            setTimeout(() => window.location.href = "mailto:felipemsquera68@gmail.com", 1000);
-                            break;
-                        case 'fecha':
-                        case 'date':
-                            response = new Date().toString();
-                            break;
-                        case 'borrar':
-                        case 'clear':
-                            output.innerHTML = '';
-                            return;
-                        case 'sudo':
-                            response = "<span class='text-termRed'>Permiso denegado: el usuario 'visitor' no está en el archivo sudoers. Este incidente será reportado.</span>";
-                            break;
-                        default:
-                            response = `<span class='text-termRed'>Comando no encontrado: ${cmd}</span>. Escribe 'ayuda'.`;
-                    }
-                } 
-                // ENGLISH LOGIC
-                else {
-                    switch(cmd) {
-                        case 'help':
-                            response = "Available commands: <span class='text-termGreen'>about, agents, skills, projects, certs, email, clear, date, sudo</span>";
-                            break;
-                        case 'about':
-                            response = "Full-Stack Software Engineer. I turn slow, manual processes into fast, automated and secure software with multi-agent engineering.";
-                            break;
-                        case 'agents':
-                            response = AGENTS.map((a, i) => `<span class='${a.color}'>[${a.name}]</span> ${document.getElementById('agent-state-' + i).textContent}`).join('<br>') + "<br>Human in the loop: Felipe.";
-                            break;
-                        case 'skills':
-                            response = "AI agents (Claude Code, Antigravity, OpenCode, MCP), Python (Django/FastAPI), React/TypeScript, .NET, Camunda, PostgreSQL, Docker.";
-                            break;
-                        case 'projects':
-                             response = "Loading projects module... FitLynx (Prod), DocuAnalyzer API, TaskFlow API, TheftAlert (Hackathon), AI Sentiment.";
-                             break;
-                        case 'certs':
-                            response = "Listing certificates: N8N Automation, AI Bootcamp (CUN).";
-                            break;
-                        case 'email':
-                            response = "Opening mail client...";
-                            setTimeout(() => window.location.href = "mailto:felipemsquera68@gmail.com", 1000);
-                            break;
-                        case 'date':
-                            response = new Date().toString();
-                            break;
-                        case 'clear':
-                            output.innerHTML = '';
-                            return;
-                        case 'sudo':
-                            response = "<span class='text-termRed'>Permission denied: user 'visitor' is not in the sudoers file. This incident will be reported.</span>";
-                            break;
-                        default:
-                            response = `<span class='text-termRed'>Command not found: ${cmd}</span>. Type 'help'.`;
-                    }
-                }
-                output.innerHTML += `<div class="mb-2">${response}</div>`;
-                window.scrollTo(0, document.body.scrollHeight);
-            }
-        });
-    </script>
+  <script>
+    document.getElementById('lang-btn').addEventListener('click', function () {
+      var lang = document.documentElement.lang === 'es' ? 'en' : 'es';
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+    });
+  </script>
 </body>
 </html>
