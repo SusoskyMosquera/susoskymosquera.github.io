@@ -12,9 +12,32 @@
   <meta property="og:image" content="https://susoskymosquera.github.io/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_CO">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Felipe Mosquera · Software Engineer">
+  <meta name="twitter:description" content="I turn slow, manual processes into fast, automated and secure software. Python/Django, React/TypeScript, .NET, multi-agent AI engineering.">
+  <meta name="twitter:image" content="https://susoskymosquera.github.io/assets/og.png">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="canonical" href="https://susoskymosquera.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Felipe Mosquera",
+    "jobTitle": "Software Engineer",
+    "url": "https://susoskymosquera.github.io/",
+    "image": "https://susoskymosquera.github.io/assets/felipe.webp",
+    "email": "mailto:felipemsquera68@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Villavicencio", "addressCountry": "CO" },
+    "alumniOf": "Universidad de los Llanos",
+    "knowsAbout": ["Python", "Django", "FastAPI", "React", "TypeScript", ".NET", "PostgreSQL", "AI agents", "Process automation"],
+    "sameAs": ["https://www.linkedin.com/in/susosky/", "https://github.com/SusoskyMosquera"]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
   <script>
@@ -31,16 +54,18 @@
   <div class="wrap">
 
     <div class="topbar">
-      <nav>
+      <nav aria-label="Sections">
         <a href="#impact"><span class="en">impact</span><span class="es">impacto</span></a>
         <a href="#work"><span class="en">work</span><span class="es">casos</span></a>
         <a href="#process"><span class="en">process</span><span class="es">método</span></a>
         <a href="#projects"><span class="en">projects</span><span class="es">proyectos</span></a>
         <a href="#experience"><span class="en">experience</span><span class="es">experiencia</span></a>
+        <a href="#skills">stack</a>
       </nav>
-      <button id="lang-btn" type="button" aria-label="Switch language / Cambiar idioma">EN / ES</button>
+      <button id="lang-btn" type="button" aria-label="Ver en español">EN / ES</button>
     </div>
 
+    <main>
     <header class="hero">
       <div class="id">
         <img src="assets/felipe.webp" alt="Felipe Mosquera" width="96" height="96">
@@ -58,6 +83,7 @@
         <a class="btn" href="https://www.linkedin.com/in/susosky/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://github.com/SusoskyMosquera" target="_blank" rel="noopener">GitHub</a>
       </div>
+      <p class="availability"><span class="en">Remote from Colombia (UTC-5) · 4+ hours overlap with US time zones · English C1 · available to start in 2 weeks</span><span class="es">Remoto desde Colombia (UTC-5) · más de 4 horas de traslape con horarios de EE. UU. · inglés C1 · disponible para iniciar en 2 semanas</span></p>
     </header>
 
     <section id="impact">
@@ -132,7 +158,7 @@
         <li><div><strong><span class="en">Delegate for a reason.</span><span class="es">Delegar con motivo.</span></strong> <span class="en">Agents work in parallel only on independent units, and an independent verifier joins only when a change touches something high-risk: data, security, shared contracts or deployment.</span><span class="es">Los agentes trabajan en paralelo solo en unidades independientes, y un verificador independiente entra solo cuando el cambio toca algo de alto riesgo: datos, seguridad, contratos compartidos o despliegue.</span></div></li>
         <li><div><strong><span class="en">Human decides.</span><span class="es">Decide una persona.</span></strong> <span class="en">I report every check, including what failed or was skipped. Push, pull request and merge are always my call.</span><span class="es">Reporto cada verificación, incluido lo que falló o se omitió. El push, el pull request y el merge siempre los decido yo.</span></div></li>
       </ol>
-      <p class="tags" style="margin-top:16px">Gentle AI (ODD) · Claude Code · Google Antigravity · OpenCode · MCP · <span class="en">custom skills</span><span class="es">skills propias</span></p>
+      <p class="tags spaced">Gentle AI (ODD) · Claude Code · Google Antigravity · OpenCode · MCP · <span class="en">custom skills</span><span class="es">skills propias</span></p>
     </section>
 
     <section id="projects">
@@ -164,8 +190,8 @@
           <div class="links"><a href="https://github.com/SusoskyMosquera/Taskflow-api" target="_blank" rel="noopener">code</a></div>
         </article>
         <article class="card project">
-          <h3>WATCH <span class="badge">hackathon · 2nd</span></h3>
-          <p><span class="en">Crime-hotspot tracker built in 48 hours: heatmaps, a risk model by location and a Telegram bot for citizen reports.</span><span class="es">Rastreador de zonas de delito construido en 48 horas: mapas de calor, modelo de riesgo por ubicación y bot de Telegram para reportes ciudadanos.</span></p>
+          <h3>WATCH <span class="en">(Theft Alert System)</span><span class="es">(alertas de hurto)</span> <span class="badge">hackathon · 2nd</span></h3>
+          <p><span class="en">Public-safety alert prototype built in 48 hours for the Villavicencio city hackathon (2nd place): crime heatmaps, a risk model by location and a Telegram bot for citizen reports.</span><span class="es">Prototipo de alertas de seguridad ciudadana construido en 48 horas para la hackatón de Villavicencio (2.º puesto): mapas de calor de delitos, modelo de riesgo por ubicación y bot de Telegram para reportes ciudadanos.</span></p>
           <p class="tags">Django · scikit-learn · Folium · Telegram API</p>
           <div class="links"><a href="https://github.com/SusoskyMosquera/WATCH-VILLAVO" target="_blank" rel="noopener">code</a></div>
         </article>
@@ -189,31 +215,32 @@
         </ul>
       </div>
       <div class="job">
-        <header><h3><span class="en">Gobernación del Meta · Backend Developer</span><span class="es">Gobernación del Meta · Desarrollador Backend</span></h3><span class="when"><span class="en">Oct 2025 – Mar 2026</span><span class="es">oct 2025 – mar 2026</span></span></header>
+        <header><h3><span class="en">Gobernación del Meta · Backend Developer Intern</span><span class="es">Gobernación del Meta · Desarrollador Backend (pasantía)</span></h3><span class="when"><span class="en">Oct 2025 – Mar 2026</span><span class="es">oct 2025 – mar 2026</span></span></header>
         <ul>
           <li><span class="en">Backend for sensitive data with Django REST, PostgreSQL and JWT; tuned Gunicorn concurrency.</span><span class="es">Backend para datos sensibles con Django REST, PostgreSQL y JWT; ajusté la concurrencia de Gunicorn.</span></li>
           <li><span class="en">Standardized environments with Docker Compose and automated PostgreSQL backups.</span><span class="es">Estandaricé entornos con Docker Compose y automaticé los respaldos de PostgreSQL.</span></li>
         </ul>
       </div>
       <div class="job">
-        <header><h3><span class="en">Freelance · Backend Developer</span><span class="es">Independiente · Desarrollador Backend</span></h3><span class="when"><span class="en">Sep 2023 – Oct 2025</span><span class="es">sep 2023 – oct 2025</span></span></header>
+        <header><h3><span class="en">Freelance &amp; projects · Backend Developer</span><span class="es">Independiente y proyectos · Desarrollador Backend</span></h3><span class="when"><span class="en">Sep 2023 – Oct 2025</span><span class="es">sep 2023 – oct 2025</span></span></header>
         <ul>
-          <li><span class="en">Built backends and sites for small businesses; FitLynx runs in production. See projects.</span><span class="es">Construí backends y sitios para pequeños negocios; FitLynx está en producción. Ver proyectos.</span></li>
+          <li><span class="en">Client work (FitLynx, co-developed and running in production; Olimpo Box) plus personal and hackathon projects. See projects.</span><span class="es">Trabajo para clientes (FitLynx, codesarrollado y en producción; Olimpo Box) más proyectos personales y de hackatón. Ver proyectos.</span></li>
         </ul>
       </div>
       <div class="job">
         <header><h3><span class="en">Universidad de los Llanos · B.Sc. Systems Engineering</span><span class="es">Universidad de los Llanos · Ingeniero de Sistemas</span></h3><span class="when"><span class="en">Graduated Sep 2026</span><span class="es">Graduado sep 2026</span></span></header>
         <ul>
-          <li><span class="en">Teaching assistant in Linear Algebra and Stochastic Processes (2023 – 2025).</span><span class="es">Monitor de Álgebra Lineal y Procesos Estocásticos (2023 – 2025).</span></li>
-          <li><span class="en">Courses: Automations with n8n &amp; AI (Raiola Networks, 2026), AI Bootcamp (CUN, 2025).</span><span class="es">Cursos: Automatizaciones con n8n e IA (Raiola Networks, 2026), Bootcamp de IA (CUN, 2025).</span></li>
+          <li><span class="en">Teaching assistant in Linear Algebra, Probability and Stochastic Processes for 120+ students (2023 – 2025).</span><span class="es">Monitor de Álgebra Lineal, Probabilidad y Procesos Estocásticos para más de 120 estudiantes (2023 – 2025).</span></li>
+          <li><span class="en">Certifications: EF SET English C1, Automations with n8n &amp; AI (Raiola Networks, 2026), AI Bootcamp (CUN, 2025).</span><span class="es">Certificaciones: EF SET inglés C1, Automatizaciones con n8n e IA (Raiola Networks, 2026), Bootcamp de IA (CUN, 2025).</span></li>
         </ul>
       </div>
     </section>
 
     <section id="skills">
       <h2>stack</h2>
+      <p class="lead"><span class="en">Tools I use in production.</span><span class="es">Herramientas que uso en producción.</span></p>
       <dl class="skills">
-        <div><dt><span class="en">AI &amp; agents</span><span class="es">IA y agentes</span></dt><dd>Claude Code, Google Antigravity, OpenCode, MCP, Gemini API</dd></div>
+        <div><dt><span class="en">AI &amp; agents</span><span class="es">IA y agentes</span></dt><dd>Claude Code, Google Antigravity, OpenCode, Gentle AI (ODD), MCP, Gemini API</dd></div>
         <div><dt>Backend</dt><dd>Python, Django, DRF, FastAPI, C#/.NET, Celery</dd></div>
         <div><dt>Frontend</dt><dd>React, TypeScript, Redux Toolkit, Material UI, Angular</dd></div>
         <div><dt><span class="en">Data &amp; workflows</span><span class="es">Datos y flujos</span></dt><dd>PostgreSQL, SQL Server, Redis, MinIO, Camunda (BPMN/DMN)</dd></div>
@@ -222,17 +249,31 @@
         <div><dt><span class="en">Languages</span><span class="es">Idiomas</span></dt><dd><span class="en">Spanish (native), English (C1)</span><span class="es">Español (nativo), inglés (C1)</span></dd></div>
       </dl>
     </section>
+    </main>
 
     <footer>
-      Villavicencio, Colombia · <span class="en">open to remote roles</span><span class="es">disponible para trabajo remoto</span> · <a href="mailto:felipemsquera68@gmail.com">felipemsquera68@gmail.com</a>
+      Villavicencio, Colombia (UTC-5) · <span class="en">open to remote roles</span><span class="es">disponible para trabajo remoto</span> · <a href="mailto:felipemsquera68@gmail.com">felipemsquera68@gmail.com</a>
     </footer>
 
   </div>
 
   <script>
-    document.getElementById('lang-btn').addEventListener('click', function () {
-      var lang = document.documentElement.lang === 'es' ? 'en' : 'es';
+    var TEXT = {
+      en: { title: 'Felipe Mosquera · Software Engineer', button: 'Ver en español' },
+      es: { title: 'Felipe Mosquera · Software Engineer | Desarrollador Full-Stack', button: 'View in English' }
+    };
+    var langBtn = document.getElementById('lang-btn');
+
+    function applyLang(lang) {
       document.documentElement.lang = lang;
+      document.title = TEXT[lang].title;
+      langBtn.setAttribute('aria-label', TEXT[lang].button);
+    }
+
+    applyLang(document.documentElement.lang === 'es' ? 'es' : 'en');
+    langBtn.addEventListener('click', function () {
+      var lang = document.documentElement.lang === 'es' ? 'en' : 'es';
+      applyLang(lang);
       try { localStorage.setItem('lang', lang); } catch (e) {}
     });
   </script>
